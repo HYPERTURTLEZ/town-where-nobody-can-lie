@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Rebuilds the video into out/patryk-town.mp4. Needs patryk.wav (the recorded "Patryk" clip, mono 48 kHz) in this folder.
+# VOICE=boy ./build.sh or VOICE=deep ./build.sh picks another narrator.
 set -euo pipefail
 cd "$(dirname "$0")"
 [ -f patryk.wav ] || { echo "patryk.wav is missing: put the recorded clip here first"; exit 1; }

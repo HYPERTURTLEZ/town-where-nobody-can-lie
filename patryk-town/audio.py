@@ -48,17 +48,17 @@ for l,k in(('offer2',3),('house2',2),('look',0)):
     for j in range(k):add(fx,p+.42+j*.28,chirp(),.045)
 add(fx,L['law2']['p']+PL+.3,pop(700),.1)
 for j in range(5):add(fx,L['offer2']['p']+PL+.35+j*.16,munch(),.05)
-add(fx,S('house')-.05,thud(9),.4);add(fx,S('house')+.05,boing(),.12);add(fx,S('house')+.95,ding(84),.08)
+add(fx,S('house')-.05,thud(9),.4);add(fx,S('house')+.05,boing(),.12);add(fx,S('house')+.68*(L['house']['end']-S('house')),ding(84),.08)
 rt=S('rocket')-.08
 t_=tt(1.75);roar=nf(1.75,60,1400)*np.minimum(1,t_*3)*np.minimum(1,(1.75-t_)*3);add(fx,rt+.55,roar,.22)
 bt=S('look')-.08+PL+.42
 d=PL+.42;t_=tt(d);add(fx,bt-d,np.sin(2*np.pi*(1900*t_-600*t_*t_))*np.minimum(1,t_*8),.02)
 t_=tt(1.1);add(fx,bt,np.tanh(3*nf(1.1,30,700))*np.exp(-t_*4.5),.42);add(fx,bt,thud(6),.5)
 for j in range(9):add(fx,bt+.3+j*.07,pop(300+rng.integers(500)),.05)
-add(fx,S('law')+.75,thud(),.35);add(fx,S('thanks')-.12,womp(),.06)
+add(fx,S('law')+.55*(L['law']['end']-S('law')),thud(),.35);add(fx,S('thanks')-.12,womp(),.06)
 for j in range(5):add(fx,S('follow')-.08+.25+j*.24,pop(420+j*70),.15);add(fx,S('follow')-.08+.7+j*.24,thud(),.12)
 for j in range(34):add(fx,S('like')-.08+.35+j*.055+.63,thud(26),.15)
-add(fx,S('zero')+1.7,womp(),.06)
+add(fx,S('zero')+.8*(L['zero']['end']-S('zero')),womp(),.06)
 for j,o in enumerate(('opt1','opt2','opt3')):add(fx,S(o),pop(500+j*120),.16)
 add(fx,S('top')+.55,ding(91),.12)
 p=L['end']['p']+PL      # the look... and the turn away

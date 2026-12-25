@@ -1,7 +1,9 @@
 """Mayor's narration. {P} is never spoken by the voice model: the recorded clip patryk.wav plays there."""
-import json,re,numpy as np,soundfile as sf
+import json,os,re,numpy as np,soundfile as sf
 from kokoro_onnx import Kokoro
-SR=48000; PITCH=1.2; SPEED=1.12
+SR=48000
+# VOICE=kid (little kid), boy (a bit deeper), deep (movie-trailer man): voice, pitch, speed
+VOICE,PITCH,SPEED={'kid':('af_heart',1.2,1.12),'boy':('af_heart',1.04,1.1),'deep':('am_onyx',1.0,1.2)}[os.environ.get('VOICE','kid')]
 # id, text, gap after
 L=[
 ('open',"Day one, in {P} town!",.3),
@@ -30,7 +32,7 @@ k=Kokoro('../kokoro-v1.0.onnx','../voices-v1.0.bin')
 rms=lambda a:np.sqrt(np.mean(a[np.abs(a)>.02]**2))
 P,_=sf.read('patryk.wav',dtype='float32'); P=P/rms(P)*.16
 def say(text):
-    a,sr=k.create(text,voice='af_heart',speed=SPEED/PITCH,lang='en-us')
+    a,sr=k.create(text,voice=VOICE,speed=SPEED/PITCH,lang='en-us')
     a=np.interp(np.arange(0,len(a)-1,sr*PITCH/SR),np.arange(len(a)),a)   # higher and smaller: a little kid
     i=np.where(np.abs(a)>.012)[0]; a=a[max(0,i[0]-500):i[-1]+1500]
     n=600; a[:n]*=np.linspace(0,1,n); a[-n:]*=np.linspace(1,0,n)
